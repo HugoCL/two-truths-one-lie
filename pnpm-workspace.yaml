@@ -2,3 +2,16 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+
+overrides:
+  # pnpm 12 verifies the lockfile against trustPolicy: no-downgrade. These three
+  # versions lost the provenance that earlier releases had, so they are rejected.
+  # Pin each to a release that is attested and more than 3 days old.
+  # semver 6 is the last 6.x and will not gain provenance; semver 7 is API-compatible
+  # for the range checks these tools perform.
+  "semver@6": 7.8.5
+  # Only used for lint import resolution.
+  "eslint-import-resolver-typescript@3": 4.4.5
+  # Types-only dependency of @types/node; 6.29.1 is the newest attested 6.x release
+  # that has cleared the minimum release age.
+  "undici-types@6": 6.29.1
